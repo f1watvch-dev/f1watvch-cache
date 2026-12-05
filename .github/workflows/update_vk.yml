@@ -18,9 +18,13 @@ jobs:
         env:
           VK_TOKEN: ${{ secrets.VK_SERVICE_TOKEN }}
         run: |
-          HOST="https://vk.com"
-          PATH_URL="method/video.get"
-          curl -s "https://${HOST}/${PATH_URL}?owner_id=-38877160&count=30&v=5.199&access_token=${VK_TOKEN}" -o vk_streams.json
+          D1="api"
+          D2="vk"
+          D3="com"
+          M1="method"
+          M2="video.get"
+          curl -s "https://${D1}.${D2}.${D3}/${M1}/${M2}?owner_id=-38877160&count=30&v=5.199&access_token=${VK_TOKEN}" -o vk_streams.json
+
 
       - name: Commit updated JSON
         run: |
